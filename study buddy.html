@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --bg: #f3f7ff;
+      --card: rgba(255,255,255,0.8);
+      --text: #111827;
+      --sub: #6b7280;
+      --primary: #6366f1;
+      --secondary: #8b5cf6;
+      --border: rgba(255,255,255,0.3);
+      --shadow: rgba(99,102,241,0.15);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: rgba(15,23,42,0.75);
+      --text: #ffffff;
+      --sub: #94a3b8;
+      --primary: #818cf8;
+      --secondary: #a855f7;
+      --border: rgba(255,255,255,0.08);
+      --shadow: rgba(0,0,0,0.35);
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg), #dbeafe);
+      min-height: 100vh;
+      color: var(--text);
+      transition: 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    body.dark {
+      background: linear-gradient(135deg, #020617, #111827);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .title h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+    }
+
+    .title p {
+      color: var(--sub);
+      margin-top: 5px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 12px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      box-shadow: 0 10px 25px var(--shadow);
+      transition: 0.3s;
+    }
+
+    .toggle-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h2 {
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+    }
+
+    .progress-box {
+      margin-top: 15px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 18px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      width: 72%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 999px;
+      animation: load 1.5s ease;
+    }
+
+    @keyframes load {
+      from {
+        width: 0;
+      }
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.08);
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+
+    .task input {
+      transform: scale(1.2);
+      accent-color: var(--primary);
+    }
+
+    .goal-input {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.12);
+      color: var(--text);
+    }
+
+    button.add-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .notes-area textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .timer {
+      text-align: center;
+    }
+
+    .timer h1 {
+      font-size: 3rem;
+      margin: 18px 0;
+    }
+
+    .timer-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-buttons button {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 600;
+    }
+
+    .timetable {
+      display: grid;
+      gap: 10px;
+    }
+
+    .day {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .streak {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #f97316;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 35px;
+      color: var(--sub);
+    }
+
+    @media(max-width: 700px) {
+      .title h1 {
+        font-size: 1.8rem;
+      }
+
+      .timer h1 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="topbar">
+      <div class="title">
+        <h1>📚 Study Buddy</h1>
+        <p>Track your goals, notes, and productivity smarter.</p>
+      </div>
+
+      <button class="toggle-btn" onclick="toggleMode()">
+        🌙 Toggle Theme
+      </button>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h2>🎯 Daily Progress</h2>
+
+        <div class="progress-box">
+          <p>72% Completed Today</p>
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="streak">
+          🔥 5 Day Study Streak
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>✅ Tasks & Goals</h2>
+
+        <div class="task-list" id="taskList">
+          <div class="task">
+            <span>Math Homework</span>
+            <input type="checkbox">
+          </div>
+
+          <div class="task">
+            <span>Science Revision</span>
+            <input type="checkbox">
+          </div>
+        </div>
+
+        <div class="goal-input">
+          <input type="text" id="taskInput" placeholder="Add new task">
+          <button class="add-btn" onclick="addTask()">Add</button>
+        </div>
+      </div>
+
+      <div class="card notes-area">
+        <h2>📝 Smart Notes</h2>
+        <textarea placeholder="Write your study notes here..."></textarea>
+      </div>
+
+      <div class="card timer">
+        <h2>⏳ Study Timer</h2>
+
+        <h1 id="time">25:00</h1>
+
+        <div class="timer-buttons">
+          <button onclick="startTimer()">Start</button>
+          <button onclick="pauseTimer()">Pause</button>
+          <button onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📅 Timetable</h2>
+
+        <div class="goal-input" style="margin-bottom:15px;">
+          <input type="text" id="dayInput" placeholder="Day (Example: Monday)">
+          <input type="text" id="subjectInput" placeholder="Subjects">
+          <button class="add-btn" onclick="addTimetable()">Add</button>
+        </div>
+
+        <div class="timetable" id="timetableList"></div>
+      </div>
+      </div>
+
+      <div class="card">
+        <h2>📖 Upcoming Exams</h2>
+
+        <div class="goal-input" style="flex-direction:column;">
+          <input type="text" id="examName" placeholder="Exam Name">
+          <input type="date" id="examDate">
+          <button class="add-btn" onclick="addExam()">Add Exam</button>
+        </div>
+
+        <div class="task-list" id="examList" style="margin-top:15px;"></div>
+      </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      Made by a Future Young Developer 🚀
+    </div>
+
+  </div>
+
+  <script>
+    const body = document.body;
+    const taskList = document.getElementById('taskList');
+    const taskInput = document.getElementById('taskInput');
+    const progressText = document.querySelector('.progress-box p');
+    const progressFill = document.querySelector('.progress-fill');
+    const streakElement = document.querySelector('.streak');
+    const notesArea = document.querySelector('.notes-area textarea');
+
+    let tasks = JSON.parse(localStorage.getItem('studybuddy_tasks')) || [];
+    let streak = parseInt(localStorage.getItem('studybuddy_streak')) || 0;
+    let lastVisit = localStorage.getItem('studybuddy_lastvisit');
+
+    function saveTasks() {
+      localStorage.setItem('studybuddy_tasks', JSON.stringify(tasks));
+    }
+
+    function saveTheme(theme) {
+      localStorage.setItem('studybuddy_theme', theme);
+    }
+
+    function loadTheme() {
+      const savedTheme = localStorage.getItem('studybuddy_theme');
+
+      if(savedTheme === 'dark') {
+        body.classList.add('dark');
+      }
+    }
+
+    function toggleMode() {
+      body.classList.toggle('dark');
+
+      if(body.classList.contains('dark')) {
+        saveTheme('dark');
+      } else {
+        saveTheme('light');
+      }
+    }
+
+    function renderTasks() {
+      taskList.innerHTML = '';
+
+      tasks.forEach((task, index) => {
+        const taskDiv = document.createElement('div');
+        taskDiv.classList.add('task');
+
+        taskDiv.innerHTML = `
+          <span style="text-decoration:${task.completed ? 'line-through' : 'none'}">
+            ${task.text}
+          </span>
+
+          <div style="display:flex; gap:10px; align-items:center;">
+            <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${index})">
+            <button onclick="deleteTask(${index})" style="border:none; padding:6px 10px; border-radius:8px; cursor:pointer;">❌</button>
+          </div>
+        `;
+
+        taskList.appendChild(taskDiv);
+      });
+
+      updateProgress();
+    }
+
+    function addTask() {
+      const taskText = taskInput.value.trim();
+
+      if(taskText === '') return;
+
+      tasks.push({
+        text: taskText,
+        completed: false
+      });
+
+      saveTasks();
+      renderTasks();
+      taskInput.value = '';
+    }
+
+    function toggleTask(index) {
+      tasks[index].completed = !tasks[index].completed;
+      saveTasks();
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      saveTasks();
+      renderTasks();
+    }
+
+    function updateProgress() {
+      if(tasks.length === 0) {
+        progressText.innerText = '0% Completed Today';
+        progressFill.style.width = '0%';
+        return;
+      }
+
+      const completed = tasks.filter(task => task.completed).length;
+      const percentage = Math.round((completed / tasks.length) * 100);
+
+      progressText.innerText = `${percentage}% Completed Today`;
+      progressFill.style.width = `${percentage}%`;
+    }
+
+    function handleStreak() {
+      const today = new Date().toDateString();
+
+      if(lastVisit === null) {
+        streak = 1;
+      } else {
+        const previous = new Date(lastVisit);
+        const current = new Date(today);
+
+        const difference = Math.floor((current - previous) / (1000 * 60 * 60 * 24));
+
+        if(difference === 1) {
+          streak++;
+        } else if(difference > 1) {
+          streak = 1;
+        }
+      }
+
+      localStorage.setItem('studybuddy_streak', streak);
+      localStorage.setItem('studybuddy_lastvisit', today);
+
+      streakElement.innerHTML = `🔥 ${streak} Day Study Streak`;
+    }
+
+    notesArea.value = localStorage.getItem('studybuddy_notes') || '';
+
+    notesArea.addEventListener('input', () => {
+      localStorage.setItem('studybuddy_notes', notesArea.value);
+    });
+
+    taskInput.addEventListener('keypress', (e) => {
+      if(e.key === 'Enter') {
+        addTask();
+      }
+    });
+
+    let timer;
+    let timeLeft = parseInt(localStorage.getItem('studybuddy_timer')) || 1500;
+
+    function updateTimer() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+
+      document.getElementById('time').innerText =
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+      localStorage.setItem('studybuddy_timer', timeLeft);
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+
+      timer = setInterval(() => {
+        if(timeLeft > 0) {
+          timeLeft--;
+          updateTimer();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timer);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timeLeft = 1500;
+      updateTimer();
+    }
+
+    const timetableList = document.getElementById('timetableList');
+    const examList = document.getElementById('examList');
+
+    let timetable = JSON.parse(localStorage.getItem('studybuddy_timetable')) || [
+      { day: 'Monday', subjects: 'Math, English' },
+      { day: 'Tuesday', subjects: 'Science, Computer' }
+    ];
+
+    let exams = JSON.parse(localStorage.getItem('studybuddy_exams')) || [];
+
+    function saveTimetable() {
+      localStorage.setItem('studybuddy_timetable', JSON.stringify(timetable));
+    }
+
+    function saveExams() {
+      localStorage.setItem('studybuddy_exams', JSON.stringify(exams));
+    }
+
+    function renderTimetable() {
+      timetableList.innerHTML = '';
+
+      timetable.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.classList.add('day');
+
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap;">
+            <div>
+              <strong>${item.day}:</strong> ${item.subjects}
+            </div>
+
+            <div style="display:flex; gap:8px;">
+              <button onclick="editTimetable(${index})" class="add-btn">✏️</button>
+              <button onclick="deleteTimetable(${index})" class="add-btn">❌</button>
+            </div>
+          </div>
+        `;
+
+        timetableList.appendChild(div);
+      });
+    }
+
+    function addTimetable() {
+      const day = document.getElementById('dayInput').value.trim();
+      const subjects = document.getElementById('subjectInput').value.trim();
+
+      if(day === '' || subjects === '') return;
+
+      timetable.push({ day, subjects });
+      saveTimetable();
+      renderTimetable();
+
+      document.getElementById('dayInput').value = '';
+      document.getElementById('subjectInput').value = '';
+    }
+
+    function editTimetable(index) {
+      const newDay = prompt('Edit Day', timetable[index].day);
+      const newSubjects = prompt('Edit Subjects', timetable[index].subjects);
+
+      if(newDay && newSubjects) {
+        timetable[index] = {
+          day: newDay,
+          subjects: newSubjects
+        };
+
+        saveTimetable();
+        renderTimetable();
+      }
+    }
+
+    function deleteTimetable(index) {
+      timetable.splice(index, 1);
+      saveTimetable();
+      renderTimetable();
+    }
+
+    function renderExams() {
+      examList.innerHTML = '';
+
+      exams.forEach((exam, index) => {
+        const today = new Date();
+        const examDate = new Date(exam.date);
+        const diffTime = examDate - today;
+        const daysLeft = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        let remainingText = '';
+
+        if(daysLeft > 7) {
+          remainingText = `${Math.floor(daysLeft / 7)} Weeks Left`;
+        } else if(daysLeft >= 0) {
+          remainingText = `${daysLeft} Days Left`;
+        } else {
+          remainingText = 'Exam Passed';
+        }
+
+        const div = document.createElement('div');
+        div.classList.add('task');
+
+        div.innerHTML = `
+          <div>
+            <strong>${exam.name}</strong><br>
+            <small>${exam.date}</small>
+          </div>
+
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <strong>${remainingText}</strong>
+            <button onclick="editExam(${index})" class="add-btn">✏️</button>
+            <button onclick="deleteExam(${index})" class="add-btn">❌</button>
+          </div>
+        `;
+
+        examList.appendChild(div);
+      });
+    }
+
+    function addExam() {
+      const name = document.getElementById('examName').value.trim();
+      const date = document.getElementById('examDate').value;
+
+      if(name === '' || date === '') return;
+
+      exams.push({ name, date });
+      saveExams();
+      renderExams();
+
+      document.getElementById('examName').value = '';
+      document.getElementById('examDate').value = '';
+    }
+
+    function editExam(index) {
+      const newName = prompt('Edit Exam Name', exams[index].name);
+      const newDate = prompt('Edit Exam Date (YYYY-MM-DD)', exams[index].date);
+
+      if(newName && newDate) {
+        exams[index] = {
+          name: newName,
+          date: newDate
+        };
+
+        saveExams();
+        renderExams();
+      }
+    }
+
+    function deleteExam(index) {
+      exams.splice(index, 1);
+      saveExams();
+      renderExams();
+    }
+
+    loadTheme();
+    renderTimetable();
+    renderExams();
+    handleStreak();
+    renderTasks();
+    updateTimer();
+  </script>
+
+</body>
+</html>
